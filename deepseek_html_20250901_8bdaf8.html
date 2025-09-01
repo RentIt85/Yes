@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tangier Car Rentals - Premium Car Rental Service</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            color: #e74c3c;
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #e74c3c;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1537005081207-04f90e3ba640?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #c0392b;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 20px;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #7f8c8d;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature i {
+            font-size: 40px;
+            color: #3498db;
+            margin-bottom: 20px;
+        }
+        
+        .feature h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        /* Booking Form */
+        .booking-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .form-container {
+            display: flex;
+            flex-wrap: wrap;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .car-image {
+            flex: 1;
+            min-width: 300px;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1596726895343-5b2f2b067a88?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            color: white;
+            text-align: center;
+        }
+        
+        .form-content {
+            flex: 1.5;
+            min-width: 350px;
+            padding: 30px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .input-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .input-row .input-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        .price-display {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .price-total {
+            font-weight: bold;
+            font-size: 1.2em;
+            border-top: 1px solid #c8e6c9;
+            padding-top: 10px;
+            margin-top: 10px;
+            color: #2e7d32;
+        }
+        
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 60px 20px 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .footer-section p {
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+        
+        .footer-section i {
+            margin-right: 10px;
+            color: #e74c3c;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: #e74c3c;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .car-image {
+                min-height: 300px;
+            }
+            
+            .input-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+        
+        /* Page Content Styles */
+        .page-content {
+            display: none;
+            padding: 60px 20px;
+        }
+        
+        .page-content.active {
+            display: block;
+        }
+        
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .car-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .car-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .car-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .car-details {
+            padding: 20px;
+        }
+        
+        .car-details h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .car-price {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 20px;
+            margin: 10px 0;
+        }
+        
+        .car-features {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        .car-features span {
+            display: flex;
+            align-items: center;
+        }
+        
+        .car-features i {
+            margin-right: 5px;
+        }
+        
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .about-text {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .team-member {
+            text-align: center;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-info {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-info div {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info i {
+            font-size: 24px;
+            color: #e74c3c;
+            margin-right: 15px;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-form .input-group {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-car"></i>
+                    <span>Tangier Car Rentals</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="fleet">Our Fleet</a></li>
+                        <li><a href="#" class="nav-link" data-page="booking">Book Now</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                        <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page-content active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Premium Car Rentals in Tangier</h1>
+                <p>Experience the best cars with our premium rental service. We offer a wide range of vehicles for all your needs.</p>
+                <a href="#" class="btn nav-link" data-page="booking">Book Now</a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Choose Us</h2>
+                    <p>We provide the best car rental service in Tangier with these amazing features</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature">
+                        <i class="fas fa-tag"></i>
+                        <h3>Best Prices</h3>
+                        <p>Get the most competitive rates in Tangier with no hidden fees.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-car"></i>
+                        <h3>Wide Selection</h3>
+                        <p>Choose from economy cars to luxury vehicles for any occasion.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Full Insurance</h3>
+                        <p>Comprehensive coverage for complete peace of mind.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-headset"></i>
+                        <h3>24/7 Support</h3>
+                        <p>Our team is always available to assist you with any needs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Preview Section -->
+        <section class="booking-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Quick Booking</h2>
+                    <p>Reserve your car in Tangier in just a few steps</p>
+                </div>
+                <div class="form-container">
+                    <div class="car-image">
+                        <h2>Explore Tangier</h2>
+                        <p>Discover the beauty of Tangier and its surroundings with our reliable car rental service.</p>
+                        <div style="margin-top: 20px; text-align: left; width: 100%; max-width: 300px;">
+                            <h3 style="margin-bottom: 10px;">Our Rates:</h3>
+                            <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px;">
+                                <div class="price-row">
+                                    <span>Economy:</span>
+                                    <span>200 MAD/day</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Compact:</span>
+                                    <span>300 MAD/day</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Sedan:</span>
+                                    <span>400 MAD/day</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>SUV:</span>
+                                    <span>500 MAD/day</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Luxury:</span>
+                                    <span>800 MAD/day</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-content">
+                        <h2 style="color: #2c3e50; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #eee; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-car" style="color: #e74c3c;"></i> Make a Reservation in Tangier
+                        </h2>
+                        
+                        <div style="background: #f8f9fa; padding: 12px; border-radius: 6px; margin-bottom: 20px; border-left: 4px solid #3498db; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-info-circle" style="color: #3498db; font-size: 20px;"></i>
+                            <span>This service is exclusively for Tangier pickup and drop-off</span>
+                        </div>
+                        
+                        <form id="booking-form-preview">
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="pickup-location-preview"><i class="fas fa-map-marker-alt"></i> Pick-up Location</label>
+                                    <select id="pickup-location-preview" required>
+                                        <option value="">Select location in Tangier</option>
+                                        <option value="tanger_airport">Tangier Ibn Battouta Airport</option>
+                                        <option value="tanger_med_port">Tanger Med Port</option>
+                                        <option value="tanger_city_center">Tangier City Center</option>
+                                        <option value="tanger_train_station">Tangier Train Station</option>
+                                        <option value="tanger_hotel">Hotel Delivery (Specify in notes)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label for="return-location-preview"><i class="fas fa-map-marker"></i> Return Location</label>
+                                    <select id="return-location-preview" required>
+                                        <option value="">Select location in Tangier</option>
+                                        <option value="tanger_airport">Tangier Ibn Battouta Airport</option>
+                                        <option value="tanger_med_port">Tanger Med Port</option>
+                                        <option value="tanger_city_center">Tangier City Center</option>
+                                        <option value="tanger_train_station">Tangier Train Station</option>
+                                        <option value="tanger_hotel">Hotel Pickup (Specify in notes)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="pickup-date-preview"><i class="far fa-calendar-alt"></i> Pick-up Date</label>
+                                    <input type="date" id="pickup-date-preview" required>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label for="pickup-time-preview"><i class="far fa-clock"></i> Pick-up Time</label>
+                                    <input type="time" id="pickup-time-preview" required value="10:00">
+                                </div>
+                            </div>
+                            
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="car-type-preview"><i class="fas fa-car"></i> Car Type</label>
+                                    <select id="car-type-preview" required>
+                                        <option value="">Select car type</option>
+                                        <option value="economy" data-price="200">Economy (Hyundai i10) - 200 MAD/day</option>
+                                        <option value="compact" data-price="300">Compact (Renault Clio) - 300 MAD/day</option>
+                                        <option value="sedan" data-price="400">Sedan (Volkswagen Passat) - 400 MAD/day</option>
+                                        <option value="suv" data-price="500">SUV (Dacia Duster) - 500 MAD/day</option>
+                                        <option value="luxury" data-price="800">Luxury (Mercedes C-Class) - 800 MAD/day</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <a href="#" class="btn nav-link" data-page="booking" style="text-align: center;">Complete Booking</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Fleet Page -->
+    <div id="fleet" class="page-content">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Fleet</h2>
+                <p>Choose from our wide selection of vehicles</p>
+            </div>
+            
+            <div class="fleet-grid">
+                <div class="car-card">
+                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Economy Car">
+                    <div class="car-details">
+                        <h3>Economy Class</h3>
+                        <p>Perfect for city driving and saving on fuel costs</p>
+                        <div class="car-price">200 MAD / day</div>
+                        <div class="car-features">
+                            <span><i class="fas fa-user"></i> 5 seats</span>
+                            <span><i class="fas fa-suitcase"></i> 2 bags</span>
+                            <span><i class="fas fa-snowflake"></i> A/C</span>
+                        </div>
+                        <a href="#" class="btn nav-link" data-page="booking">Book Now</a>
+                    </div>
+                </div>
+                
+                <div class="car-card">
+                    <img src="https://images.unsplash.com/photo-1549478059-9b8c7912a5b6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Compact Car">
+                    <div class="car-details">
+                        <h3>Compact Class</h3>
+                        <p>Great balance of space and efficiency</p>
+                        <div class="car-price">300 MAD / day</div>
+                        <div class="car-features">
+                            <span><i class="fas fa-user"></i> 5 seats</span>
+                            <span><i class="fas fa-suitcase"></i> 3 bags</span>
+                            <span><i class="fas fa-snowflake"></i> A/C</span>
+                        </div>
+                        <a href="#" class="btn nav-link" data-page="booking">Book Now</a>
+                    </div>
+                </div>
+                
+                <div class="car-card">
+                    <img src="https://images.unsplash.com/photo-1549399542-7e82138cc355?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Sedan Car">
+                    <div class="car-details">
+                        <h3>Sedan Class</h3>
+                        <p>Comfortable and spacious for longer journeys</p>
+                        <div class="car-price">400 MAD / day</div>
+                        <div class="car-features">
+                            <span><i class="fas fa-user"></i> 5 seats</span>
+                            <span><i class="fas fa-suitcase"></i> 4 bags</span>
+                            <span><i class="fas fa-snowflake"></i> A/C</span>
+                        </div>
+                        <a href="#" class="btn nav-link" data-page="booking">Book Now</a>
+                    </div>
+                </div>
+                
+                <div class="car-card">
+                    <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="SUV Car">
+                    <div class="car-details">
+                        <h3>SUV Class</h3>
+                        <p>For those who need extra space and capability</p>
+                        <div class="car-price">500 MAD / day</div>
+                        <div class="car-features">
+                            <span><i class="fas fa-user"></i> 7 seats</span>
+                            <span><i class="fas fa-suitcase"></i> 5 bags</span>
+                            <span><i class="fas fa-snowflake"></i> A/C</span>
+                        </div>
+                        <a href="#" class="btn nav-link" data-page="booking">Book Now</a>
+                    </div>
+                </div>
+                
+                <div class="car-card">
+                    <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Luxury Car">
+                    <div class="car-details">
+                        <h3>Luxury Class</h3>
+                        <p>For those who want to travel in style and comfort</p>
+                        <div class="car-price">800 MAD / day</div>
+                        <div class="car-features">
+                            <span><i class="fas fa-user"></i> 5 seats</span>
+                            <span><i class="fas fa-suitcase"></i> 4 bags</span>
+                            <span><i class="fas fa-snowflake"></i> A/C</span>
+                        </div>
+                        <a href="#" class="btn nav-link" data-page="booking">Book Now</a>
+                    </div>
+                </div>
+                
+                <div class="car-card">
+                    <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Van Car">
+                    <div class="car-details">
+                        <h3>Van Class</h3>
+                        <p>For large groups or extra luggage capacity</p>
+                        <div class="car-price">600 MAD / day</div>
+                        <div class="car-features">
+                            <span><i class="fas fa-user"></i> 8 seats</span>
+                            <span><i class="fas fa-suitcase"></i> 6 bags</span>
+                            <span><i class="fas fa-snowflake"></i> A/C</span>
+                        </div>
+                        <a href="#" class="btn nav-link" data-page="booking">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Page -->
+    <div id="booking" class="page-content">
+        <div class="container">
+            <div class="section-title">
+                <h2>Book Your Car</h2>
+                <p>Reserve your vehicle in Tangier in just a few steps</p>
+            </div>
+            
+            <div class="form-container">
+                <div class="car-image">
+                    <h2>Explore Tangier</h2>
+                    <p>Discover the beauty of Tangier and its surroundings with our reliable car rental service.</p>
+                    <div style="margin-top: 20px; text-align: left; width: 100%; max-width: 300px;">
+                        <h3 style="margin-bottom: 10px;">Our Rates:</h3>
+                        <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px;">
+                            <div class="price-row">
+                                <span>Economy:</span>
+                                <span>200 MAD/day</span>
+                            </div>
+                            <div class="price-row">
+                                <span>Compact:</span>
+                                <span>300 MAD/day</span>
+                            </div>
+                            <div class="price-row">
+                                <span>Sedan:</span>
+                                <span>400 MAD/day</span>
+                            </div>
+                            <div class="price-row">
+                                <span>SUV:</span>
+                                <span>500 MAD/day</span>
+                            </div>
+                            <div class="price-row">
+                                <span>Luxury:</span>
+                                <span>800 MAD/day</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-content">
+                    <h2 style="color: #2c3e50; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #eee; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-car" style="color: #e74c3c;"></i> Make a Reservation in Tangier
+                    </h2>
+                    
+                    <div style="background: #f8f9fa; padding: 12px; border-radius: 6px; margin-bottom: 20px; border-left: 4px solid #3498db; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-info-circle" style="color: #3498db; font-size: 20px;"></i>
+                        <span>This service is exclusively for Tangier pickup and drop-off</span>
+                    </div>
+                    
+                    <form id="booking-form">
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="pickup-location"><i class="fas fa-map-marker-alt"></i> Pick-up Location</label>
+                                <select id="pickup-location" required>
+                                    <option value="">Select location in Tangier</option>
+                                    <option value="tanger_airport">Tangier Ibn Battouta Airport</option>
+                                    <option value="tanger_med_port">Tanger Med Port</option>
+                                    <option value="tanger_city_center">Tangier City Center</option>
+                                    <option value="tanger_train_station">Tangier Train Station</option>
+                                    <option value="tanger_hotel">Hotel Delivery (Specify in notes)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="return-location"><i class="fas fa-map-marker"></i> Return Location</label>
+                                <select id="return-location" required>
+                                    <option value="">Select location in Tangier</option>
+                                    <option value="tanger_airport">Tangier Ibn Battouta Airport</option>
+                                    <option value="tanger_med_port">Tanger Med Port</option>
+                                    <option value="tanger_city_center">Tangier City Center</option>
+                                    <option value="tanger_train_station">Tangier Train Station</option>
+                                    <option value="tanger_hotel">Hotel Pickup (Specify in notes)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="pickup-date"><i class="far fa-calendar-alt"></i> Pick-up Date</label>
+                                <input type="date" id="pickup-date" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="pickup-time"><i class="far fa-clock"></i> Pick-up Time</label>
+                                <input type="time" id="pickup-time" required value="10:00">
+                            </div>
+                        </div>
+                        
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="return-date"><i class="far fa-calendar-alt"></i> Return Date</label>
+                                <input type="date" id="return-date" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="return-time"><i class="far fa-clock"></i> Return Time</label>
+                                <input type="time" id="return-time" required value="10:00">
+                            </div>
+                        </div>
+                        
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="car-type"><i class="fas fa-car"></i> Car Type</label>
+                                <select id="car-type" required>
+                                    <option value="">Select car type</option>
+                                    <option value="economy" data-price="200">Economy (Hyundai i10) - 200 MAD/day</option>
+                                    <option value="compact" data-price="300">Compact (Renault Clio) - 300 MAD/day</option>
+                                    <option value="sedan" data-price="400">Sedan (Volkswagen Passat) - 400 MAD/day</option>
+                                    <option value="suv" data-price="500">SUV (Dacia Duster) - 500 MAD/day</option>
+                                    <option value="luxury" data-price="800">Luxury (Mercedes C-Class) - 800 MAD/day</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="price-display">
+                            <h3><i class="fas fa-receipt"></i> Rental Summary</h3>
+                            <div class="price-row">
+                                <span>Daily rate:</span>
+                                <span id="daily-rate">0 MAD</span>
+                            </div>
+                            <div class="price-row">
+                                <span>Rental days:</span>
+                                <span id="days-count">0 days</span>
+                            </div>
+                            <div class="price-row price-total">
+                                <span>Total amount:</span>
+                                <span id="total-price">0 MAD</span>
+                            </div>
+                        </div>
+                        
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="full-name"><i class="far fa-user"></i> Full Name</label>
+                                <input type="text" id="full-name" placeholder="Your full name" required>
+                            </div>
+                        </div>
+                        
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="email"><i class="far fa-envelope"></i> Email</label>
+                                <input type="email" id="email" placeholder="Your email address" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+                                <input type="tel" id="phone" placeholder="Your phone number" required>
+                            </div>
+                        </div>
+                        
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="message"><i class="far fa-comment"></i> Additional Requests (Optional)</label>
+                                <textarea id="message" rows="3" placeholder="Special requests or notes about your Tangier rental"></textarea>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn">
+                            <i class="fas fa-check-circle"></i> Book Now - <span id="final-price">0 MAD</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page-content">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+                <p>Learn more about our company and values</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Story</h3>
+                    <p>Founded in 2010, Tangier Car Rentals has been providing premium car rental services to both locals and tourists in Tangier. What started as a small business with just three vehicles has grown into one of the most trusted car rental companies in the region.</p>
+                    <p>We understand that exploring Tangier and its beautiful surroundings requires reliable transportation. That's why we've made it our mission to provide well-maintained, clean, and comfortable vehicles at competitive prices.</p>
+                    
+                    <h3>Our Values</h3>
+                    <p>At Tangier Car Rentals, we believe in:</p>
+                    <ul style="margin-left: 20px; margin-bottom: 20px;">
+                        <li>Providing exceptional customer service</li>
+                        <li>Maintaining our vehicles to the highest standards</li>
+                        <li>Offering transparent pricing with no hidden fees</li>
+                        <li>Supporting the local Tangier community</li>
+                        <li>Being environmentally responsible</li>
+                    </ul>
+                    
+                    <h3>Our Team</h3>
+                    <p>Our team of experienced professionals is dedicated to making your car rental experience seamless and enjoyable. From our mechanics who keep our fleet in perfect condition to our customer service representatives who help you with every step of the process, we're here to serve you.</p>
+                </div>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Team Member">
+                        <h3>Mohammed Alami</h3>
+                        <p>Founder & CEO</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Team Member">
+                        <h3>Fatima Zahra</h3>
+                        <p>Operations Manager</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Team Member">
+                        <h3>Youssef Benani</h3>
+                        <p>Customer Service</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page-content">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with our team</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Our Location</h3>
+                    <div>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Avenue Mohamed VI, Tangier, Morocco</span>
+                    </div>
+                    
+                    <h3>Contact Information</h3>
+                    <div>
+                        <i class="fas fa-phone"></i>
+                        <span>+212 5 39 32 45 67</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-envelope"></i>
+                        <span>info@tangiercarrentals.com</span>
+                    </div>
+                    
+                    <h3>Business Hours</h3>
+                    <div>
+                        <i class="fas fa-clock"></i>
+                        <span>Monday - Friday: 8:00 AM - 8:00 PM</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-clock"></i>
+                        <span>Saturday - Sunday: 9:00 AM - 6:00 PM</span>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Send us a Message</h3>
+                    <form id="contact-form">
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="contact-name">Full Name</label>
+                                <input type="text" id="contact-name" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="contact-email">Email Address</label>
+                                <input type="email" id="contact-email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="contact-subject">Subject</label>
+                            <input type="text" id="contact-subject" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tangier Car Rentals</h3>
+                    <p>Your trusted partner for car rentals in Tangier. We offer a wide range of vehicles to suit every need and budget.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#" class="nav-link" data-page="home">Home</a></p>
+                    <p><a href="#" class="nav-link" data-page="fleet">Our Fleet</a></p>
+                    <p><a href="#" class="nav-link" data-page="booking">Book Now</a></p>
+                    <p><a href="#" class="nav-link" data-page="about">About Us</a></p>
+                    <p><a href="#" class="nav-link" data-page="contact">Contact</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Avenue Mohamed VI, Tangier, Morocco</p>
+                    <p><i class="fas fa-phone"></i> +212 5 39 32 45 67</p>
+                    <p><i class="fas fa-envelope"></i> info@tangiercarrentals.com</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Tangier Car Rentals. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation between pages
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetPage = this.getAttribute('data-page');
+                
+                // Hide all pages
+                document.querySelectorAll('.page-content').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show target page
+                document.getElementById(targetPage).classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+        
+        // Car prices per day
+        const carPrices = {
+            economy: 200,
+            compact: 300,
+            sedan: 400,
+            suv: 500,
+            luxury: 800
+        };
+        
+        // Set minimum date for pickup and return to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('pickup-date').setAttribute('min', today);
+        document.getElementById('return-date').setAttribute('min', today);
+        
+        // Set return date to day after pickup by default
+        document.getElementById('pickup-date').addEventListener('change', function() {
+            const pickupDate = new Date(this.value);
+            const returnDate = new Date(pickupDate);
+            returnDate.setDate(returnDate.getDate() + 1);
+            
+            const returnDateFormatted = returnDate.toISOString().split('T')[0];
+            document.getElementById('return-date').value = returnDateFormatted;
+            document.getElementById('return-date').min = this.value;
+            
+            calculatePrice();
+        });
+        
+        // Calculate price when return date changes
+        document.getElementById('return-date').addEventListener('change', calculatePrice);
+        
+        // Calculate price when car type changes
+        document.getElementById('car-type').addEventListener('change', calculatePrice);
+        
+        // Calculate the rental price
+        function calculatePrice() {
+            const pickupDate = new Date(document.getElementById('pickup-date').value);
+            const returnDate = new Date(document.getElementById('return-date').value);
+            const carType = document.getElementById('car-type').value;
+            
+            // Validate inputs
+            if (!carType || isNaN(pickupDate) || isNaN(returnDate)) {
+                updatePriceDisplay(0, 0, 0);
+                return;
+            }
+            
+            // Calculate number of days
+            const timeDiff = returnDate - pickupDate;
+            const daysDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+            
+            if (daysDiff < 1) {
+                updatePriceDisplay(0, 0, 0);
+                return;
+            }
+            
+            // Get daily rate
+            const dailyRate = carPrices[carType];
+            
+            // Calculate total
+            const total = dailyRate * daysDiff;
+            
+            // Update display
+            updatePriceDisplay(dailyRate, daysDiff, total);
+        }
+        
+        // Update the price display
+        function updatePriceDisplay(dailyRate, days, total) {
+            document.getElementById('daily-rate').textContent = `${dailyRate} MAD`;
+            document.getElementById('days-count').textContent = `${days} day${days !== 1 ? 's' : ''}`;
+            document.getElementById('total-price').textContent = `${total} MAD`;
+            document.getElementById('final-price').textContent = `${total} MAD`;
+        }
+        
+        // Form submission
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const total = document.getElementById('total-price').textContent;
+            if (total === '0 MAD') {
+                alert('Please complete the form to calculate the price before booking.');
+                return;
+            }
+            
+            alert(`Thank you for your booking in Tangier! Your total is ${total}. We will confirm your reservation shortly.`);
+            this.reset();
+            
+            // Reset return date min attribute
+            document.getElementById('return-date').removeAttribute('min');
+            
+            // Reset price display
+            updatePriceDisplay(0, 0, 0);
+        });
+        
+        // Contact form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you shortly.');
+            this.reset();
+        });
+        
+        // Initialize with today's date
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        
+        document.getElementById('pickup-date').value = today;
+        document.getElementById('return-date').value = tomorrow.toISOString().split('T')[0];
+    </script>
+</body>
+</html>
